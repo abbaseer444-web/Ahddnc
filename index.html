@@ -1,72 +1,184 @@
-ESAY TRANSFER — VERSION 1
 
-Project Type:
-Website + Android Application
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESAY TRANSFER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10151c;color:white;font-family:Arial}
+header{background:#17232c;padding:18px;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#35d49a;font-size:23px;font-weight:bold}
+.balance{background:#203b34;padding:12px;border-radius:12px}
+nav{position:fixed;bottom:0;background:#17232c;width:100%;display:flex;justify-content:space-around;padding:13px 2px}
+nav button{background:none;color:white;border:0;font-size:12px}
+main{padding:18px 14px 90px}
+.card{background:#1c2732;padding:17px;border-radius:15px;margin:12px 0}
+h2{font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game{background:#263746;padding:20px 8px;text-align:center;border-radius:13px;cursor:pointer}
+button.action{background:#28c58c;border:0;padding:12px;border-radius:9px;color:#07150f;font-weight:bold}
+input{width:100%;padding:13px;margin:8px 0;background:#10151c;color:white;border:1px solid #53616e;border-radius:8px}
+.hidden{display:none}
+small{color:#aab8c4}
+</style>
+</head>
+<body>
 
-Platform:
-Both (Web + Android)
+<header>
+<div class="logo">ESAY TRANSFER</div>
+<div class="balance">RS <b id="balance">0.00</b></div>
+</header>
 
-Jurisdiction:
-Pakistan
+<main>
+<section id="home">
+<div class="card">
+<h2>Welcome to ESAY TRANSFER</h2>
+<p>Play Original Games</p>
+<small>Entertainment version</small>
+</div>
+<h2>Games</h2>
+<div class="grid" id="games"></div>
+</section>
 
-Licence Status:
-Applied
+<section id="profile" class="hidden">
+<div class="card">
+<h2>My Profile</h2>
+<p id="email">Guest</p>
+<h2>Balance: Rs <span id="profileBalance">0</span></h2>
+</div>
+<div class="card">
+<h2>Security</h2>
+<button class="action" onclick="logout()">Logout</button>
+</div>
+</section>
 
-Game Balance:
-Both (Virtual Coins + Future Licensed Real-Money Support)
+<section id="missions" class="hidden">
+<div class="card">
+<h2>Missions</h2>
+<p>New Player Mission</p>
+<p>Daily Login Mission</p>
+<p>Game Explorer Mission</p>
+</div>
+</section>
 
-VERSION 1 FEATURES:
+<section id="support" class="hidden">
+<div class="card">
+<h2>Support Center</h2>
+<input id="message" placeholder="Write your message">
+<button class="action" onclick="sendMessage()">Send</button>
+<p id="supportResult"></p>
+</div>
+</section>
 
-1. User Registration & Login
-2. Secure User Accounts
-3. Virtual Coin Wallet
-4. Deposit & Withdrawal Interface (Virtual Coin Version)
-5. 8 Original Game Entries
-6. Game Round API
-7. Missions System
-8. New Player Mission
-9. Daily Rewards
-10. Owner Admin Dashboard
-11. User Management
-12. Game Management
-13. Mission Management
-14. Virtual Coin Reward Management
-15. PostgreSQL Database
-16. Website Frontend
-17. Android Capacitor Configuration
+<section id="menu" class="hidden">
+<div class="card">
+<h2>Menu</h2>
+<p>Profile</p>
+<p>Missions</p>
+<p>Game History</p>
+<p>Support</p>
+<p>Security</p>
+</div>
+</section>
 
-OWNER ADMIN PANEL:
+<section id="login">
+<div class="card">
+<h2>Login / Register</h2>
+<input id="loginEmail" type="email" placeholder="Email">
+<input id="loginPassword" type="password" placeholder="Password">
+<button class="action" onclick="login()">Login</button>
+<p id="loginResult"></p>
+</div>
+</section>
 
-- Full owner control
-- Manage users
-- Manage games
-- Manage missions
-- Manage virtual coins
-- Manage rewards
-- View transactions
-- Manage user accounts
+<section id="admin" class="hidden">
+<div class="card">
+<h2>Owner Admin Panel</h2>
+<p>Owner: abbaseer444@gmail.com</p>
+<p>Users: <span id="userCount">0</span></p>
+<p>Games: <span id="gameCount">0</span></p>
+<p>Admin access requires server-side verification.</p>
+</div>
+</section>
+</main>
 
-GITHUB PROJECT:
+<nav>
+<button onclick="show('profile')">Profile</button>
+<button onclick="show('support')">Support</button>
+<button onclick="show('home')">Home</button>
+<button onclick="show('missions')">Missions</button>
+<button onclick="show('menu')">Menu</button>
+</nav>
 
-Repository Name: esay-transfer
+<script>
+const OWNER="abbaseer444@gmail.com";
 
-Download Source Code:
-esay-transfer-v1.zip
+const gameNames=[
+"Sky Dash","Plinko Drop","Treasure Grid",
+"Lucky Dice","Color Wheel","Tower Climb",
+"Orbit","High Low","Piggy Bank",
+"Fortune Gems","Lucky Stars","Puzzle World",
+"Memory Match","Number Quest","Gem Match",
+"Bubble Pop","Quick Tap","Brain Challenge",
+"Card Match","Daily Spin"
+];
 
-GitHub Setup:
-1. Download ZIP.
-2. Extract all files.
-3. Create a GitHub repository.
-4. Upload all extracted files.
-5. Follow README setup instructions.
+let currentUser=null;
 
-NEXT DEVELOPMENT MILESTONE:
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+if(id==="profile")updateBalance();
+}
 
-Complete Owner Admin Panel.
+function renderGames(){
+document.getElementById("games").innerHTML=
+gameNames.map((g,i)=>`
+<div class="game" onclick="playGame('${g}')">
+<div style="font-size:28px">🎮</div>
+<b>${g}</b>
+</div>`).join("");
+document.getElementById("gameCount").textContent=gameNames.length;
+}
 
-The owner should be able to manage users, games, missions, virtual coins and rewards.
+function updateBalance(){
+if(!currentUser)return;
+document.getElementById("balance").textContent="0.00";
+document.getElementById("profileBalance").textContent="0.00";
+document.getElementById("email").textContent=currentUser;
+}
 
-IMPORTANT:
-This is the first development foundation, not a finished production application. Android APK building, complete admin controls, security audit and deployment are still pending.
+function login(){
+const email=document.getElementById("loginEmail").value.trim().toLowerCase();
+const password=document.getElementById("loginPassword").value;
+if(!email||password.length<8){
+document.getElementById("loginResult").textContent="Enter valid login details";
+return;
+}
+document.getElementById("loginResult").textContent=
+"Demo login is not connected to a secure authentication server. Configure backend authentication before use.";
+}
 
-Real-money payment functionality is not included in this version.
+function logout(){
+currentUser=null;
+show("home");
+}
+
+function playGame(name){
+alert(name+" is an original game entry. Connect a server-side, non-cash game engine to enable play.");
+}
+
+function sendMessage(){
+document.getElementById("supportResult").textContent=
+"Support request interface ready. Configure a secure support backend.";
+}
+
+renderGames();
+document.getElementById("userCount").textContent="0";
+show("home");
+</script>
+</body>
+  </html>
+  
