@@ -1,214 +1,72 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Esay Transfer</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#172033}
-header{background:#073b32;color:white;padding:22px;text-align:center}
-header h1{margin:0;font-size:27px}
-header p{margin:7px 0 0;color:#c9e8df}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:white;position:sticky;top:0;z-index:2}
-button{border:0;border-radius:9px;padding:12px 16px;background:#087b60;color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#e8efed;color:#174b3e}
-button.danger{background:#c0392b}
-main{max-width:850px;margin:20px auto;padding:0 14px}
-.card{background:white;padding:20px;border-radius:15px;margin-bottom:15px;box-shadow:0 3px 14px #142b3510}
-h2{margin-top:0;font-size:20px}
-input,select{width:100%;padding:13px;border:1px solid #d8e0e5;border-radius:8px;margin:7px 0 14px;font-size:15px}
-label{font-size:13px;font-weight:bold}
-.balance{background:linear-gradient(120deg,#075343,#07966e);color:white}
-.balance h2{font-size:15px}
-.amount{font-size:34px;font-weight:bold}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.hidden{display:none!important}
-.item{border:1px solid #e4e9ec;padding:13px;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
-.small{font-size:12px;color:#718096}
-.status{font-weight:bold;color:#b7791f}
-footer{text-align:center;padding:25px;color:#7c8793;font-size:12px}
-</style>
-</head>
-<body>
-<header>
-<h1>💸 ESAY TRANSFER</h1>
-<p>Fast • Simple • Secure Wallet</p>
-</header>
-<nav>
-<button onclick="show('home')">Home</button>
-<button onclick="show('deposit')">Deposit</button>
-<button onclick="show('withdraw')">Withdraw</button>
-<button onclick="show('history')">History</button>
-<button onclick="show('admin')">Owner Panel</button>
-</nav>
-<main>
-<section id="home">
-<div class="card balance">
-<h2>Available Wallet Balance</h2>
-<div class="amount" id="balance">Rs. 0</div>
-<p>Esay Transfer Wallet</p>
-</div>
-<div class="card">
-<h2>Create Account / Login</h2>
-<label>Full Name</label><input id="name" placeholder="Enter your name">
-<label>Phone Number</label><input id="phone" placeholder="03XXXXXXXXX">
-<div class="actions">
-<button onclick="register()">Create Account</button>
-<button class="secondary" onclick="login()">Login</button>
-<button class="danger" onclick="logout()">Logout</button>
-</div>
-<p id="authmsg" class="small"></p>
-</div>
-<div class="card">
-<h2>Wallet Services</h2>
-<div class="actions">
-<button onclick="show('deposit')">Add Money</button>
-<button onclick="show('withdraw')">Withdraw Money</button>
-<button class="secondary" onclick="show('history')">Transactions</button>
-</div>
-</div>
-<div class="card"><h2>Account Information</h2><p id="userinfo">Please login to see your account.</p></div>
-</section>
+ESAY TRANSFER — VERSION 1
 
-<section id="deposit" class="hidden">
-<div class="card">
-<h2>Deposit Money</h2>
-<label>Payment Method</label>
-<select id="dmethod"><option>EasyPaisa</option><option>JazzCash</option><option>Bank Transfer</option></select>
-<label>Amount (PKR)</label><input type="number" id="damount" min="1" placeholder="Enter amount">
-<label>Transaction ID</label><input id="dtrx" placeholder="Enter payment transaction ID">
-<label>Sender Number</label><input id="dnumber" placeholder="03XXXXXXXXX">
-<button onclick="deposit()">Submit Deposit Request</button>
-<p class="small">Your request will remain pending until owner approval.</p>
-</div>
-</section>
+Project Type:
+Website + Android Application
 
-<section id="withdraw" class="hidden">
-<div class="card">
-<h2>Withdraw Money</h2>
-<label>Payment Method</label>
-<select id="wmethod"><option>EasyPaisa</option><option>JazzCash</option><option>Bank Transfer</option></select>
-<label>Amount (PKR)</label><input type="number" id="wamount" min="1" placeholder="Enter amount">
-<label>Account Number</label><input id="wnumber" placeholder="Enter your account number">
-<label>Account Holder Name</label><input id="wname" placeholder="Enter account name">
-<button onclick="withdraw()">Submit Withdrawal Request</button>
-</div>
-</section>
+Platform:
+Both (Web + Android)
 
-<section id="history" class="hidden"><div class="card"><h2>Transaction History</h2><div id="transactions"></div></div></section>
+Jurisdiction:
+Pakistan
 
-<section id="admin" class="hidden">
-<div class="card">
-<h2>👑 Owner Admin Panel</h2>
-<p class="small">DEMO ONLY: this browser-based PIN is not secure for a real-money service.</p>
-<label>Demo Owner PIN</label><input type="password" id="adminpin" placeholder="Enter demo PIN">
-<button onclick="adminLogin()">Open Admin Panel</button>
-<p id="adminmsg" class="small"></p>
-</div>
-<div id="admincontent" class="hidden">
-<div class="card"><h2>Wallet Overview</h2><p id="overview"></p></div>
-<div class="card"><h2>Pending Requests</h2><div id="requests"></div></div>
-<div class="card"><h2>Registered Users</h2><div id="users"></div></div>
-<div class="card">
-<h2>Owner Demo Controls</h2>
-<label>User Phone Number</label><input id="editphone" placeholder="User phone number">
-<label>New Balance (PKR)</label><input id="editbalance" type="number" min="0" placeholder="Enter balance">
-<button onclick="setBalance()">Update Balance</button>
-<p class="small">Changes are stored only in this browser's demo data.</p>
-<button class="danger" onclick="adminLogout()">Close Admin Panel</button>
-</div>
-</div>
-</section>
-</main>
-<footer>© 2026 Esay Transfer | Demo Wallet</footer>
+Licence Status:
+Applied
 
-<script>
-const load = key => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; } };
-const save = (key,value) => localStorage.setItem(key,JSON.stringify(value));
-let users=load('et_users')||[];
-let requests=load('et_requests')||[];
-let current=localStorage.getItem('et_current')||'';
-let admin=false;
-function persist(){save('et_users',users);save('et_requests',requests);}
-function show(id){
- document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- if(id==='home')updateHome();
- if(id==='history')updateHistory();
- if(id==='admin')updateAdmin();
-}
-function user(){return users.find(u=>u.phone===current);}
-function msg(id,text){document.getElementById(id).textContent=text;}
-function register(){
- const name=document.getElementById('name').value.trim();
- const phone=document.getElementById('phone').value.trim();
- if(!name||!/^03\d{9}$/.test(phone))return msg('authmsg','Enter a name and valid Pakistani mobile number.');
- if(users.some(u=>u.phone===phone))return msg('authmsg','Account already exists. Please login.');
- users.push({name,phone,balance:0});current=phone;
- localStorage.setItem('et_current',current);persist();updateHome();msg('authmsg','Account created successfully.');
-}
-function login(){
- const phone=document.getElementById('phone').value.trim();
- if(!users.some(u=>u.phone===phone))return msg('authmsg','Account not found. Please register first.');
- current=phone;localStorage.setItem('et_current',current);updateHome();msg('authmsg','Logged in.');
-}
-function logout(){current='';localStorage.removeItem('et_current');updateHome();msg('authmsg','Logged out.');}
-function updateHome(){
- const u=user();
- document.getElementById('balance').textContent='Rs. '+(u?u.balance:0).toLocaleString();
- document.getElementById('userinfo').textContent=u?`Name: ${u.name} | Phone: ${u.phone}`:'Please login to see your account.';
-}
-function deposit(){
- if(!user())return alert('Please login first.');
- const amount=Number(document.getElementById('damount').value);
- const trx=document.getElementById('dtrx').value.trim();
- if(!Number.isFinite(amount)||amount<=0||!trx)return alert('Enter a valid amount and transaction ID.');
- requests.push({id:Date.now(),phone:current,type:'Deposit',amount,method:document.getElementById('dmethod').value,trx,number:document.getElementById('dnumber').value.trim(),status:'Pending'});
- persist();alert('Deposit request submitted for owner approval.');show('history');
-}
-function withdraw(){
- const u=user(),amount=Number(document.getElementById('wamount').value);
- const number=document.getElementById('wnumber').value.trim();
- if(!u)return alert('Please login first.');
- if(!Number.isFinite(amount)||amount<=0||amount>u.balance)return alert('Invalid amount or insufficient balance.');
- if(!number)return alert('Enter account number.');
- requests.push({id:Date.now(),phone:current,type:'Withdraw',amount,method:document.getElementById('wmethod').value,number,holder:document.getElementById('wname').value.trim(),status:'Pending'});
- persist();alert('Withdrawal request submitted.');show('history');
-}
-function updateHistory(){
- const list=requests.filter(r=>r.phone===current);
- document.getElementById('transactions').innerHTML=list.length?list.map(r=>`<div class="item"><b>${r.type}: Rs. ${r.amount.toLocaleString()}</b><p>${r.method} | <span class="status">${r.status}</span></p><span class="small">Request ID: ${r.id}</span></div>`).join(''):'No transactions found.';
-}
-function adminLogin(){
- if(document.getElementById('adminpin').value==='1234'){
-  admin=true;document.getElementById('admincontent').classList.remove('hidden');updateAdmin();msg('adminmsg','Demo panel opened.');
- }else msg('adminmsg','Incorrect demo PIN.');
-}
-function adminLogout(){admin=false;document.getElementById('admincontent').classList.add('hidden');document.getElementById('adminpin').value='';}
-function updateAdmin(){
- if(!admin)return;
- const pending=requests.filter(r=>r.status==='Pending');
- document.getElementById('overview').textContent=`Users: ${users.length} | Total Requests: ${requests.length} | Pending: ${pending.length}`;
- document.getElementById('requests').innerHTML=pending.length?pending.map(r=>`<div class="item"><b>${r.type}: Rs. ${r.amount.toLocaleString()}</b><p>Phone: ${r.phone}</p><p>Method: ${r.method}</p><p>Account / Sender: ${r.number||'-'}</p><p>Transaction ID: ${r.trx||'-'}</p><button onclick="approve(${r.id})">Approve</button> <button class="danger" onclick="reject(${r.id})">Reject</button></div>`).join(''):'No pending requests.';
- document.getElementById('users').innerHTML=users.length?users.map(u=>`<div class="item">${u.name} | ${u.phone} | Rs. ${u.balance}</div>`).join(''):'No users.';
-}
-function approve(id){
- const r=requests.find(x=>x.id===id);if(!r||r.status!=='Pending')return;
- const u=users.find(x=>x.phone===r.phone);if(!u)return alert('User not found.');
- if(r.type==='Deposit')u.balance+=r.amount;
- else {if(u.balance<r.amount)return alert('Insufficient balance. Reject this request.');u.balance-=r.amount;}
- r.status='Approved';persist();updateAdmin();updateHome();
-}
-function reject(id){const r=requests.find(x=>x.id===id);if(!r||r.status!=='Pending')return;r.status='Rejected';persist();updateAdmin();}
-function setBalance(){
- if(!admin)return;
- const u=users.find(x=>x.phone===document.getElementById('editphone').value.trim());
- const amount=Number(document.getElementById('editbalance').value);
- if(!u||!Number.isFinite(amount)||amount<0)return alert('Invalid user or balance.');
- u.balance=amount;persist();updateAdmin();updateHome();alert('Demo balance updated.');
-}
-updateHome();
-</script>
-</body>
-</html>
+Game Balance:
+Both (Virtual Coins + Future Licensed Real-Money Support)
+
+VERSION 1 FEATURES:
+
+1. User Registration & Login
+2. Secure User Accounts
+3. Virtual Coin Wallet
+4. Deposit & Withdrawal Interface (Virtual Coin Version)
+5. 8 Original Game Entries
+6. Game Round API
+7. Missions System
+8. New Player Mission
+9. Daily Rewards
+10. Owner Admin Dashboard
+11. User Management
+12. Game Management
+13. Mission Management
+14. Virtual Coin Reward Management
+15. PostgreSQL Database
+16. Website Frontend
+17. Android Capacitor Configuration
+
+OWNER ADMIN PANEL:
+
+- Full owner control
+- Manage users
+- Manage games
+- Manage missions
+- Manage virtual coins
+- Manage rewards
+- View transactions
+- Manage user accounts
+
+GITHUB PROJECT:
+
+Repository Name: esay-transfer
+
+Download Source Code:
+esay-transfer-v1.zip
+
+GitHub Setup:
+1. Download ZIP.
+2. Extract all files.
+3. Create a GitHub repository.
+4. Upload all extracted files.
+5. Follow README setup instructions.
+
+NEXT DEVELOPMENT MILESTONE:
+
+Complete Owner Admin Panel.
+
+The owner should be able to manage users, games, missions, virtual coins and rewards.
+
+IMPORTANT:
+This is the first development foundation, not a finished production application. Android APK building, complete admin controls, security audit and deployment are still pending.
+
+Real-money payment functionality is not included in this version.
